@@ -4,7 +4,7 @@ Read, write and validate **MDZip** (`.mdz`) archives in Swift: one or more Markd
 
 This package implements the [MDZip specification](https://github.com/mdzip-project/mdzip-spec) 1.2.1 and the required operations (R1 to R7) of the [core library contract](https://github.com/mdzip-project/.github/blob/main/docs/core-contract.md). It does not render Markdown. Status: 0.1.0, released ([release notes](https://github.com/mdzip-project/mdzip-core-swift/releases/tag/v0.1.0)); Swift Package Manager installs it from the Git tag.
 
-- Swift tools 5.9+, for macOS 12+, iOS 15+ and Linux (the platforms declared in `Package.swift`). CI runs the tests on Linux (`swift:6.1`), macOS (`macos-15`) and the iOS Simulator. No Apple-only APIs are used. To run the tests yourself on a Mac, in the iOS Simulator or on an iPhone, see [Testing on a Mac, the iOS Simulator and an iPhone](docs/testing-on-mac-and-iphone.md).
+- Swift tools 5.9+, for macOS 12+, iOS 15+ and Linux (the platforms declared in `Package.swift`). CI runs the tests on Linux (`swift:6.1`), macOS (`macos-15`) and the iOS Simulator. The only Apple-only API is the optional `UTType.mdzip` (see [File type](#file-type)), which is left out on Linux. To run the tests yourself on a Mac, in the iOS Simulator or on an iPhone, see [Testing on a Mac, the iOS Simulator and an iPhone](docs/testing-on-mac-and-iphone.md).
 - One dependency: [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9.20 (MIT), used only to write archives. See [ZIP library](#zip-library).
 
 ## Install
@@ -55,6 +55,21 @@ try editor.save(to: url)                                   // on any failure the
 ```
 
 Errors are `MDZipError` values. Check `error.code` (an `MDZipErrorCode` such as `.entryPointMissing`); `error.message` is for people. For bad entry names `error.code` is `.pathInvalid` and `error.detail` is the specific code (for example `.pathTraversal`).
+
+## File type
+
+`MDZipFileType` has the format's names: `fileExtension` (`"mdz"`), `mimeType` (`"application/vnd.mdzip"`) and `typeIdentifier` (`"org.mdzip.mdz"`, the Apple Uniform Type Identifier all MDZip apps share).
+
+On macOS and iOS, `UTType.mdzip` is that type, ready for `fileImporter`, `DocumentGroup` and document pickers:
+
+```swift
+import MDZip
+import UniformTypeIdentifiers
+
+.fileImporter(isPresented: $importing, allowedContentTypes: [.mdzip]) { result in ... }
+```
+
+Your app must also declare `org.mdzip.mdz` in its Info.plist, under `UTImportedTypeDeclarations`, or the system won't match `.mdz` files to it. [Declare the file type on Apple platforms](https://mdzip.org/docs/integrate.html#declare-the-file-type-on-apple-platforms) has the entry to copy. Import it rather than export it (MDZip Studio exports it), and don't make up your own identifier: every app uses the same one, so files open in whichever MDZip app the user picks.
 
 ## R1 to R7 and the public API
 
