@@ -2,7 +2,7 @@
 
 Read, write and validate **MDZip** (`.mdz`) archives in Swift: one or more Markdown documents and their images and other assets, packaged in a single ZIP file.
 
-This package implements the [MDZip specification](https://github.com/mdzip-project/mdzip-spec) 1.2.1 and the required operations (R1 to R7) of the [core library contract](https://github.com/mdzip-project/.github/blob/main/docs/core-contract.md). It does not render Markdown. Status: 0.1.0, released ([release notes](https://github.com/mdzip-project/mdzip-core-swift/releases/tag/v0.1.0)); Swift Package Manager installs it from the Git tag.
+This package implements the [MDZip specification](https://github.com/mdzip-project/mdzip-spec) 1.2.1 and the required operations (R1 to R7) of the [core library contract](https://github.com/mdzip-project/.github/blob/main/docs/core-contract.md). It does not render Markdown. Status: 0.2.0, released ([release notes](https://github.com/mdzip-project/mdzip-core-swift/releases/tag/v0.2.0)); Swift Package Manager installs it from the Git tag.
 
 - Swift tools 5.9+, for macOS 12+, iOS 15+ and Linux (the platforms declared in `Package.swift`). CI runs the tests on Linux (`swift:6.1`), macOS (`macos-15`) and the iOS Simulator. The only Apple-only API is the optional `UTType.mdzip` (see [File type](#file-type)), which is left out on Linux. To run the tests yourself on a Mac, in the iOS Simulator or on an iPhone, see [Testing on a Mac, the iOS Simulator and an iPhone](docs/testing-on-mac-and-iphone.md).
 - One dependency: [ZIPFoundation](https://github.com/weichsel/ZIPFoundation) 0.9.20 (MIT), used only to write archives. See [ZIP library](#zip-library).
@@ -12,7 +12,7 @@ This package implements the [MDZip specification](https://github.com/mdzip-proje
 ```swift
 // Package.swift
 dependencies: [
-    .package(url: "https://github.com/mdzip-project/mdzip-core-swift.git", from: "0.1.0"),
+    .package(url: "https://github.com/mdzip-project/mdzip-core-swift.git", from: "0.2.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [.product(name: "MDZip", package: "mdzip-core-swift")]),

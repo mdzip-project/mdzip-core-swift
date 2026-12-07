@@ -4,7 +4,7 @@ import ZIPFoundation
 /// Identifies this library in the manifests it writes (`producer.core`, Section 6.1).
 public enum MDZipCore {
     public static let name = "mdzip-core-swift"
-    public static let version = "0.1.0"
+    public static let version = "0.2.0"
     public static let url = "https://github.com/mdzip-project/mdzip-core-swift"
     /// The specification version written to `spec.version`.
     public static let specVersion = "1.2.1"
