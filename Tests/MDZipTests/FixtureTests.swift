@@ -7,7 +7,7 @@ import Darwin
 #endif
 @testable import MDZip
 
-/// The shared specification fixtures (spec v1.2.1), run through the public API.
+/// The shared specification fixtures (spec v1.2.2), run through the public API.
 /// Each test prints a `FIXTURE-RESULT` line that the README table is built from.
 final class FixtureConsumerTests: XCTestCase {
     func testT001_minimal() throws {
